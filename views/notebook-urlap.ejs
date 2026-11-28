@@ -28,7 +28,7 @@
         <div class="col-6 col-12-small">
             <label for="processzorid">Processzor</label>
             <select id="processzorid" name="processzorid" required>
-                <option value="">Válassz processzort</option>
+                <option value="">Válasszon processzort</option>
                 <% for (const elem of processzorok) { %>
                     <option value="<%= elem.id %>" <% if (String(elem.id) === String(adatok.processzorid)) { %>selected<% } %>><%= elem.gyarto %> <%= elem.tipus %></option>
                 <% } %>
@@ -37,7 +37,7 @@
         <div class="col-6 col-12-small">
             <label for="oprendszerid">Operációs rendszer</label>
             <select id="oprendszerid" name="oprendszerid" required>
-                <option value="">Válassz operációs rendszert</option>
+                <option value="">Válasszon operációs rendszert</option>
                 <% for (const elem of oprendszerek) { %>
                     <option value="<%= elem.id %>" <% if (String(elem.id) === String(adatok.oprendszerid)) { %>selected<% } %>><%= elem.nev %></option>
                 <% } %>

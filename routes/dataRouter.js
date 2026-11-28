@@ -5,6 +5,11 @@ const Gep = require("../models/Gep");
 const Processzor = require("../models/Processzor");
 const Oprendszer = require("../models/Oprendszer");
 
+const nemTalalhato = (res) => res.status(404).render("hiba", {
+    cim: "A notebook nem található",
+    szoveg: "A keresett notebook nem létezik, vagy már törölték."
+});
+
 router.get("/adatbazis", async (req, res, next) => {
     try {
         const [gepek, processzorok, oprendszerek] = await Promise.all([
@@ -68,7 +73,7 @@ function ellenorizNotebook(adatok, { processzorok, oprendszerek }) {
     }
     if (!processzorok.some(elem => elem.id === Number(adatok.processzorid)) ||
         !oprendszerek.some(elem => elem.id === Number(adatok.oprendszerid))) {
-        return "Válassz érvényes processzort és operációs rendszert.";
+        return "Válasszon érvényes processzort és operációs rendszert.";
     }
     return "";
 }
@@ -86,7 +91,7 @@ function megjelenitUrlap(res, opciok, adatok, gepId, hiba = "") {
 
 router.param("gepId", (req, res, next, gepId) => {
     if (!isValidObjectId(gepId)) {
-        return res.status(404).send("A notebook nem található.");
+        return nemTalalhato(res);
     }
     next();
 });
@@ -98,7 +103,7 @@ router.get("/crud/uj", isAdmin, async (req, res) => {
 router.get("/crud/:gepId/szerkesztes", isAdmin, async (req, res) => {
     const gep = await Gep.findById(req.params.gepId).lean();
     if (!gep) {
-        return res.status(404).send("A notebook nem található.");
+        return nemTalalhato(res);
     }
     megjelenitUrlap(res, await betoltOpcioListak(), gep, req.params.gepId);
 });
@@ -118,7 +123,7 @@ async function mentNotebook(req, res) {
     if (gepId) {
         const eredmeny = await Gep.updateOne({ _id: gepId }, adatok, { runValidators: true });
         if (!eredmeny.matchedCount) {
-            return res.status(404).send("A notebook nem található.");
+            return nemTalalhato(res);
         }
     } else {
         await Gep.create(adatok);
@@ -132,7 +137,7 @@ router.post("/crud/:gepId/szerkesztes", isAdmin, mentNotebook);
 router.post("/crud/:gepId/torles", isAdmin, async (req, res) => {
     const eredmeny = await Gep.deleteOne({ _id: req.params.gepId });
     if (!eredmeny.deletedCount) {
-        return res.status(404).send("A notebook nem található.");
+        return nemTalalhato(res);
     }
     res.redirect(303, "/crud");
 });

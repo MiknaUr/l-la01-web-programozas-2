@@ -32,7 +32,7 @@
                         <td><%= szam.format(gep.kijelzo) %>″</td>
                         <td><%= szam.format(gep.memoria) %> MB</td>
                         <td><%= szam.format(gep.merevlemez) %> GB</td>
-                        <td><%= gep.videovezerlo || "—" %></td>
+                        <td><%= gep.videovezerlo || "Nincs megadva" %></td>
                         <td><%= processzorNevek.get(gep.processzorid) ?? "Nincs megadva" %></td>
                         <td><%= oprendszerNevek.get(gep.oprendszerid) ?? "Nincs megadva" %></td>
                         <td><%= szam.format(gep.ar) %> Ft</td>

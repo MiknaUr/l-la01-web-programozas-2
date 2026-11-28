@@ -24,5 +24,22 @@ app.use((req, res, next) => {
 });
 app.use("/", require("./routes/mainRouter"));
 app.use("/", require("./routes/dataRouter"));
+app.use((req, res) => {
+    res.status(404).render("hiba", {
+        cim: "Az oldal nem található",
+        szoveg: "A keresett oldal nem létezik. Ellenőrizze a címet, vagy térjen vissza a főoldalra."
+    });
+});
+app.use((err, req, res, next) => {
+    console.error(err);
+    if (res.headersSent) { return next(err); }
+    res.status(500).render("hiba", {
+        user: req.session ? req.session.user : undefined,
+        message: "",
+        success: "",
+        cim: "Hiba történt",
+        szoveg: "Váratlan hiba történt. Kérjük, próbálja újra később."
+    });
+});
 const port = 3000;
 app.listen(port, () => {console.log(`Server: http://localhost:${port}`);});
